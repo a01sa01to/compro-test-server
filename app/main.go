@@ -55,6 +55,12 @@ func runHandler(c echo.Context, body RunQueryRequest) error {
 			Stdin:      body.Stdin,
 		})
 	}
+	if body.CompilerName == CompilerNameRust {
+		res, err = rustRunner(RunnerParams{
+			SourceCode: body.SourceCode,
+			Stdin:      body.Stdin,
+		})
+	}
 
 	if err != nil {
 		res := RunResponse{
