@@ -4,6 +4,8 @@ import (
 	"context"
 	"os"
 	"os/exec"
+	"path"
+	"path/filepath"
 	"strings"
 	"time"
 )
@@ -17,14 +19,14 @@ func cppRunner(params RunnerParams) (RunResponse, error) {
 	defer os.RemoveAll(dir)
 
 	// Write source code to file
-	sourceFilePath := dir + "/main.cpp"
+	sourceFilePath, _ := filepath.Abs(path.Join(dir, "main.cpp"))
 	err = os.WriteFile(sourceFilePath, []byte(params.SourceCode), 0644)
 	if err != nil {
 		return RunResponse{}, err
 	}
 
 	// Compile
-	execFilePath := dir + "/main"
+	execFilePath, _ := filepath.Abs(path.Join(dir, "main"))
 	compileCmd := exec.Command("g++-12", sourceFilePath, "-o", execFilePath, "-O2", "-std=gnu++2b", "-Wall", "-mtune=native", "-march=native", "-fconstexpr-depth=2147483647", "-fconstexpr-loop-limit=2147483647", "-fconstexpr-ops-limit=2147483647")
 	output, err := compileCmd.CombinedOutput()
 	if err != nil {
