@@ -18,6 +18,12 @@ func listHandler(c echo.Context) error {
 		CompilerName: CompilerNameCpp,
 		Label:        CompilerNameCpp,
 	})
+	// For Codeforces
+	res = append(res, ListResponseItem{
+		Language:     "GNU G++23",
+		CompilerName: CompilerNameCpp,
+		Label:        CompilerNameCpp,
+	})
 	res = append(res, ListResponseItem{
 		Language:     "Rust",
 		CompilerName: CompilerNameRust,
