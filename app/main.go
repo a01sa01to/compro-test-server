@@ -12,14 +12,28 @@ import (
 
 func listHandler(c echo.Context) error {
 	res := ListResponse{}
-	for _, name := range CompilerNameList {
-		item := ListResponseItem{
-			Language:     name,
-			CompilerName: name,
-			Label:        name,
-		}
-		res = append(res, item)
-	}
+
+	res = append(res, ListResponseItem{
+		Language:     "C++",
+		CompilerName: CompilerNameCpp,
+		Label:        CompilerNameCpp,
+	})
+	res = append(res, ListResponseItem{
+		Language:     "Rust",
+		CompilerName: CompilerNameRust,
+		Label:        CompilerNameRust,
+	})
+	res = append(res, ListResponseItem{
+		Language:     "Python",
+		CompilerName: CompilerNameCpp,
+		Label:        CompilerNameCpp,
+	})
+	res = append(res, ListResponseItem{
+		Language:     "dc",
+		CompilerName: CompilerNameDc,
+		Label:        CompilerNameDc,
+	})
+
 	return c.JSON(http.StatusOK, res)
 }
 
