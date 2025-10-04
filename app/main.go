@@ -46,17 +46,17 @@ func runHandler(c echo.Context, body RunQueryRequest) error {
 		})
 	}
 
-	res := RunResponse{}
+	result := RunnerResult{}
 	var err error
 
 	if body.CompilerName == CompilerNameCpp {
-		res, err = cppRunner(RunnerParams{
+		result, err = cppRunner(RunnerParams{
 			SourceCode: body.SourceCode,
 			Stdin:      body.Stdin,
 		})
 	}
 	if body.CompilerName == CompilerNameRust {
-		res, err = rustRunner(RunnerParams{
+		result, err = rustRunner(RunnerParams{
 			SourceCode: body.SourceCode,
 			Stdin:      body.Stdin,
 		})
@@ -68,6 +68,21 @@ func runHandler(c echo.Context, body RunQueryRequest) error {
 			Stderr: err.Error(),
 		}
 		return c.JSON(http.StatusOK, res)
+	}
+
+	res := RunResponse{
+		Status:   result.Status,
+		ExitCode: result.ExitCode,
+		Time:     result.Time,
+		Memory:   result.Memory,
+		Stdout:   result.Stdout,
+		Stderr:   result.Stderr,
+	}
+
+	if result.ServerTiming != "" {
+		c.Response().Header().Set("Access-Control-Expose-Headers", "Server-Timing")
+		c.Response().Header().Set("Timing-Allow-Origin", "*")
+		c.Response().Header().Set("Server-Timing", result.ServerTiming)
 	}
 
 	return c.JSON(http.StatusOK, res)
