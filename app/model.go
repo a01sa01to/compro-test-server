@@ -36,7 +36,7 @@ type ListResponse []ListResponseItem
 // Run Response
 type RunResponse struct {
 	Status   string `json:"status"` // "success", "compileError", "internalError"
-	ExitCode int    `json:"exitCode,omitempty"`
+	ExitCode int    `json:"exitCode"`
 	Time     int    `json:"time"`   // ms
 	Memory   int    `json:"memory"` // KB
 	Stdout   string `json:"stdout"`
