@@ -2,6 +2,8 @@
 
 package main
 
+// ----- Request/Response ----- //
+
 // Compiler List Query
 type ListQueryRequest struct {
 	// mode: list
@@ -35,8 +37,14 @@ type ListResponse []ListResponseItem
 type RunResponse struct {
 	Status   string `json:"status"` // "success", "compileError", "internalError"
 	ExitCode int    `json:"exitCode,omitempty"`
-	Time     int    `json:"time,omitempty"`   // ms
-	Memory   int    `json:"memory,omitempty"` // KB
-	Stdout   string `json:"stdout,omitempty"`
-	Stderr   string `json:"stderr,omitempty"`
+	Time     int    `json:"time"`   // ms
+	Memory   int    `json:"memory"` // KB
+	Stdout   string `json:"stdout"`
+	Stderr   string `json:"stderr"`
+}
+
+// ----- Runners ----- //
+type RunnerParams struct {
+	SourceCode string
+	Stdin      string
 }

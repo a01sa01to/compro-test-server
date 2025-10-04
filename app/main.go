@@ -3,6 +3,7 @@ package main
 import (
 	"net/http"
 	"os"
+	"slices"
 	"time"
 
 	"github.com/labstack/echo/v4"
@@ -22,8 +23,34 @@ func listHandler(c echo.Context) error {
 	return c.JSON(http.StatusOK, res)
 }
 
-func runHandler(c echo.Context) error {
-	return c.NoContent(http.StatusNotImplemented)
+func runHandler(c echo.Context, body RunQueryRequest) error {
+	// validation
+	if !slices.Contains(CompilerNameList, body.CompilerName) {
+		return c.JSON(http.StatusBadRequest, map[string]string{
+			"error": "Bad Request",
+			"info":  "unknown compilerName",
+		})
+	}
+
+	res := RunResponse{}
+	var err error
+
+	if body.CompilerName == CompilerNameCpp {
+		res, err = cppRunner(RunnerParams{
+			SourceCode: body.SourceCode,
+			Stdin:      body.Stdin,
+		})
+	}
+
+	if err != nil {
+		res := RunResponse{
+			Status: RunResultInternalError,
+			Stderr: err.Error(),
+		}
+		return c.JSON(http.StatusOK, res)
+	}
+
+	return c.JSON(http.StatusOK, res)
 }
 
 func errorHandler(err error, c echo.Context) error {
@@ -64,7 +91,7 @@ func main() {
 		}
 
 		if body.Mode == ModeRun {
-			return runHandler(c)
+			return runHandler(c, body.RunQueryRequest)
 		}
 
 		return c.JSON(http.StatusBadRequest, map[string]string{
