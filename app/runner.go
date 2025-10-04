@@ -25,7 +25,7 @@ func cppRunner(params RunnerParams) (RunResponse, error) {
 
 	// Compile
 	execFilePath := dir + "/main"
-	compileCmd := exec.Command("g++", sourceFilePath, "-o", execFilePath, "-O2", "-std=gnu++2b", "-Wall", "-mtune=native", "-march=native", "-fconstexpr-depth=2147483647", "-fconstexpr-loop-limit=2147483647", "-fconstexpr-ops-limit=2147483647")
+	compileCmd := exec.Command("g++-12", sourceFilePath, "-o", execFilePath, "-O2", "-std=gnu++2b", "-Wall", "-mtune=native", "-march=native", "-fconstexpr-depth=2147483647", "-fconstexpr-loop-limit=2147483647", "-fconstexpr-ops-limit=2147483647")
 	output, err := compileCmd.CombinedOutput()
 	if err != nil {
 		return RunResponse{

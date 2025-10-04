@@ -1,4 +1,4 @@
-FROM golang:1.25
+FROM golang:1.25-trixie
 
 WORKDIR /app
 
@@ -11,7 +11,7 @@ RUN go mod download
 
 # ----- 言語系 ----- #
 # C++
-RUN apt-get install -y g++
+RUN apt-get install -y g++-12
 # - ACL
 RUN wget https://github.com/atcoder/ac-library/releases/download/v1.5.1/ac-library.zip
 RUN unzip ac-library.zip -d acl
