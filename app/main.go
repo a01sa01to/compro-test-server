@@ -1,19 +1,21 @@
 package main
 
 import (
-	"log"
 	"net/http"
-	"os"
+
+	"github.com/labstack/echo/v4"
 )
 
 func main() {
-	log.Println("Hello, World!")
-	log.Println(os.Getenv("SECRET"))
+	e := echo.New()
 
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("Hello, World!"))
+	e.GET("/", func(c echo.Context) error {
+		return c.String(http.StatusOK, "Hello, World!")
 	})
 
-	log.Println("Starting server on :8080")
-	log.Fatal(http.ListenAndServe(":8080", nil))
+	e.GET("/ping", func(c echo.Context) error {
+		return c.NoContent(http.StatusNoContent)
+	})
+
+	e.Logger.Fatal(e.Start(":8080"))
 }
