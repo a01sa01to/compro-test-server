@@ -8,6 +8,7 @@ RUN go mod download
 
 COPY app/server/ .
 COPY app/common/ ./common/
+COPY app/models/ ./models/
 
 RUN CGO_ENABLED=0 go build -o server .
 RUN chmod +x server

@@ -1,8 +1,6 @@
 // ref: https://github.com/magurofly/atcoder-easy-test/blob/main/v2/docs/LocalRunner.md
 
-package main
-
-// ----- Request/Response ----- //
+package models
 
 // Compiler List Query
 type ListQueryRequest struct {
@@ -41,20 +39,4 @@ type RunResponse struct {
 	Memory   int    `json:"memory"` // KB
 	Stdout   string `json:"stdout"`
 	Stderr   string `json:"stderr"`
-}
-
-// ----- Runners ----- //
-type RunnerParams struct {
-	SourceCode string
-	Stdin      string
-}
-
-type RunnerResult struct {
-	Status       string
-	ExitCode     int
-	Time         int
-	Memory       int
-	Stdout       string
-	Stderr       string
-	ServerTiming string
 }
