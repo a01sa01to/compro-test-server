@@ -70,6 +70,7 @@ func Start(runner models.Runner) {
 			Stdin:      body.Stdin,
 		})
 		if err != nil {
+			log.Fatalln(err)
 			return common.InternalError(c)
 		}
 

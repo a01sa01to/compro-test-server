@@ -50,3 +50,30 @@ services:
           action: rebuild
         - path: app/runners/cpp
           action: rebuild
+
+  rust:
+    container_name: rust-runner
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: dockerfiles/runners/rust.dockerfile
+    depends_on:
+      - server
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/ping"]
+      interval: 1s
+      timeout: 10s
+      retries: 3
+    develop:
+      watch:
+        - path: app/common
+          action: rebuild
+        - path: app/models
+          action: rebuild
+        - path: app/runners/runner.go
+          action: rebuild
+        - path: app/runners/server_timing.go
+          action: rebuild
+        - path: app/runners/rust
+          action: rebuild
