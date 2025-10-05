@@ -12,11 +12,15 @@ type RunnerParams struct {
 }
 
 type RunnerResult struct {
-	Status       string
-	ExitCode     int
-	Time         int
-	Memory       int
-	Stdout       string
-	Stderr       string
+	RunResponse
 	ServerTiming string
+}
+
+type Runner interface {
+	Language() string
+	CompilerName() string
+	Label() string
+	Entrypoint() string
+
+	Run(params RunnerParams) (RunnerResult, error)
 }

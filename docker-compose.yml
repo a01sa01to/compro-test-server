@@ -23,3 +23,26 @@ services:
           action: rebuild
         - path: app/server
           action: rebuild
+
+  cpp:
+    container_name: cpp-runner
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: dockerfiles/runners/cpp.dockerfile
+    depends_on:
+      - server
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/ping"]
+      interval: 1s
+      timeout: 10s
+      retries: 3
+    develop:
+      watch:
+        - path: app/common
+          action: rebuild
+        - path: app/models
+          action: rebuild
+        - path: app/runners/cpp
+          action: rebuild

@@ -1,7 +1,9 @@
 package main
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"log"
 	"net/http"
 	"os"
@@ -42,6 +44,72 @@ func registerRunner(c echo.Context) error {
 	return c.String(http.StatusCreated, req.CompilerName)
 }
 
+func apiHandler(c echo.Context) error {
+	// auth
+	if c.QueryParam("s") != os.Getenv(common.ApiSecretEnvKey) {
+		return common.Forbidden(c)
+	}
+
+	body := new(models.Query)
+	if err := c.Bind(body); err != nil {
+		return common.BadRequest(c)
+	}
+
+	if body.Mode == ModeList {
+		var res models.ListResponse
+		for _, runner := range registeredRunners {
+			res = append(res, models.ListResponseItem{
+				Language:     runner.Language,
+				CompilerName: runner.CompilerName,
+				Label:        runner.Label,
+			})
+		}
+		return c.JSON(http.StatusOK, res)
+	}
+
+	if body.Mode == ModeRun {
+		runner, ok := registeredRunners[body.RunQueryRequest.CompilerName]
+		if !ok {
+			return common.BadRequest(c)
+		}
+
+		client := &http.Client{}
+		reqBody, _ := json.Marshal(body.RunQueryRequest)
+		resp, err := client.Post("http://"+runner.Entrypoint+"/run", "application/json", bytes.NewReader(reqBody))
+
+		if err != nil {
+			return c.JSON(http.StatusOK, models.RunResponse{
+				Status: common.RunResultInternalError,
+				Stderr: err.Error(),
+			})
+		}
+		defer resp.Body.Close()
+
+		if resp.StatusCode != http.StatusOK {
+			return c.JSON(http.StatusOK, models.RunResponse{
+				Status: common.RunResultInternalError,
+				Stderr: "Runner returned status " + resp.Status,
+			})
+		}
+
+		var result models.RunnerResult
+		if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
+			return common.InternalError(c)
+		}
+
+		if result.ServerTiming != "" {
+			c.Response().Header().Set("Access-Control-Expose-Headers", "Server-Timing")
+			c.Response().Header().Set("Timing-Allow-Origin", "*")
+			c.Response().Header().Set("Server-Timing", result.ServerTiming)
+		}
+
+		return c.JSON(http.StatusOK, result)
+	}
+
+	return common.BadRequest(c)
+
+}
+
 func main() {
 	e := echo.New()
 
@@ -58,6 +126,7 @@ func main() {
 	})
 
 	e.POST("/register", registerRunner)
+	e.POST("/", apiHandler)
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
