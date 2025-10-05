@@ -2,6 +2,7 @@ name: Compro Test Server
 
 services:
   server:
+    container_name: server
     env_file:
       - .env
     build:
@@ -9,7 +10,16 @@ services:
       dockerfile: dockerfiles/server.dockerfile
     ports:
       - 8080:8080
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/ping"]
+      interval: 1s
+      timeout: 10s
+      retries: 3
     develop:
       watch:
+        - path: app/common
+          action: rebuild
+        - path: app/models
+          action: rebuild
         - path: app/server
           action: rebuild

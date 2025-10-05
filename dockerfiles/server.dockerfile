@@ -15,14 +15,13 @@ RUN chmod +x server
 
 #####
 
-FROM alpine:latest
+FROM ubuntu:24.04
 
-RUN apk --no-cache add curl
+RUN apt-get update
+RUN apt-get install -y curl
 
 COPY --from=builder /app/server /server
 
 EXPOSE 8080
 
 CMD ["/server"]
-
-HEALTHCHECK --interval=1s --timeout=30s --start-period=5s --retries=3 CMD ["curl" ,"-f", "http://localhost:8080/ping"]

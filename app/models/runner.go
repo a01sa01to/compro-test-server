@@ -3,6 +3,7 @@ package models
 type RunnerRegisterRequest struct {
 	ListResponseItem
 	Entrypoint string `json:"entrypoint"`
+	Secret     string `json:"secret"`
 }
 
 type RunnerParams struct {
