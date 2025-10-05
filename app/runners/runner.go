@@ -1,4 +1,4 @@
-package common
+package runners
 
 import (
 	"bytes"
@@ -10,6 +10,7 @@ import (
 	"os/signal"
 	"time"
 
+	"github.com/a01sa01to/compro-test-server/common"
 	"github.com/a01sa01to/compro-test-server/models"
 	"github.com/labstack/echo/v4"
 )
@@ -22,7 +23,7 @@ func register(runner models.Runner) error {
 			Label:        runner.Label(),
 		},
 		Entrypoint: runner.Entrypoint(),
-		Secret:     os.Getenv(RegisterTokenEnvKey),
+		Secret:     os.Getenv(common.RegisterTokenEnvKey),
 	}
 
 	b, _ := json.Marshal(req)
@@ -41,7 +42,7 @@ func register(runner models.Runner) error {
 		return err
 	}
 
-	log.Printf("Registered: %s [%s]", runner.Language, runner.CompilerName)
+	log.Printf("Registered: %s [%s]", runner.Language(), runner.CompilerName())
 	return nil
 }
 
@@ -61,7 +62,7 @@ func Start(runner models.Runner) {
 		// validation
 		body := new(models.RunQueryRequest)
 		if err := c.Bind(body); err != nil {
-			return BadRequest(c)
+			return common.BadRequest(c)
 		}
 
 		result, err := runner.Run(models.RunnerParams{
@@ -69,17 +70,10 @@ func Start(runner models.Runner) {
 			Stdin:      body.Stdin,
 		})
 		if err != nil {
-			return InternalError(c)
+			return common.InternalError(c)
 		}
 
-		return c.JSON(http.StatusOK, models.RunResponse{
-			Status:   result.Status,
-			ExitCode: result.ExitCode,
-			Time:     result.Time,
-			Memory:   result.Memory,
-			Stdout:   result.Stdout,
-			Stderr:   result.Stderr,
-		})
+		return c.JSON(http.StatusOK, result)
 	})
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)

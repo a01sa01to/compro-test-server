@@ -103,7 +103,16 @@ func apiHandler(c echo.Context) error {
 			c.Response().Header().Set("Server-Timing", result.ServerTiming)
 		}
 
-		return c.JSON(http.StatusOK, result)
+		res := models.RunResponse{
+			Status:   result.RunResponse.Status,
+			ExitCode: result.RunResponse.ExitCode,
+			Time:     result.RunResponse.Time,
+			Memory:   result.RunResponse.Memory,
+			Stdout:   result.RunResponse.Stdout,
+			Stderr:   result.RunResponse.Stderr,
+		}
+
+		return c.JSON(http.StatusOK, res)
 	}
 
 	return common.BadRequest(c)

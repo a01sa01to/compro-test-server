@@ -15,7 +15,7 @@ RUN chmod +x server
 
 #####
 
-FROM ubuntu:24.04
+FROM ubuntu:24.04 AS runner
 
 RUN apt-get update
 RUN apt-get install -y curl

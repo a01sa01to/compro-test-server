@@ -44,5 +44,9 @@ services:
           action: rebuild
         - path: app/models
           action: rebuild
+        - path: app/runners/runner.go
+          action: rebuild
+        - path: app/runners/server_timing.go
+          action: rebuild
         - path: app/runners/cpp
           action: rebuild
