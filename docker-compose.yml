@@ -1,0 +1,15 @@
+name: Compro Test Server
+
+services:
+  server:
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: dockerfiles/server.dockerfile
+    ports:
+      - 8080:8080
+    develop:
+      watch:
+        - path: app/server
+          action: rebuild
