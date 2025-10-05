@@ -109,6 +109,15 @@ func (runner *CppRunner) Run(params models.RunnerParams) (models.RunnerResult, e
 
 }
 
+// for Codeforces
+type GnuRunner struct{ CppRunner }
+
+func (runner *GnuRunner) Language() string {
+	return "GNU C++23 (gcc 12)"
+}
+
 func main() {
+	runners.Register(&GnuRunner{})
+
 	runners.Start(&CppRunner{})
 }

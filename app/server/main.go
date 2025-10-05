@@ -22,7 +22,7 @@ const (
 )
 
 var (
-	registeredRunners = make(map[string]models.RunnerRegisterRequest)
+	registeredRunners = []models.RunnerRegisterRequest{}
 )
 
 func registerRunner(c echo.Context) error {
@@ -38,7 +38,7 @@ func registerRunner(c echo.Context) error {
 		return common.Forbidden(c)
 	}
 
-	registeredRunners[req.CompilerName] = *req
+	registeredRunners = append(registeredRunners, *req)
 	log.Printf("Runner Registered: %s [%s] on %s", req.Language, req.CompilerName, req.Entrypoint)
 
 	return c.String(http.StatusCreated, req.CompilerName)
@@ -68,8 +68,14 @@ func apiHandler(c echo.Context) error {
 	}
 
 	if body.Mode == ModeRun {
-		runner, ok := registeredRunners[body.RunQueryRequest.CompilerName]
-		if !ok {
+		var runner *models.RunnerRegisterRequest = nil
+		for _, r := range registeredRunners {
+			if r.CompilerName == body.CompilerName {
+				runner = &r
+				break
+			}
+		}
+		if runner == nil {
 			return common.BadRequest(c)
 		}
 

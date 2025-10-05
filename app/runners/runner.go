@@ -15,7 +15,7 @@ import (
 	"github.com/labstack/echo/v4"
 )
 
-func register(runner models.Runner) error {
+func Register(runner models.Runner) error {
 	req := models.RunnerRegisterRequest{
 		ListResponseItem: models.ListResponseItem{
 			Language:     runner.Language(),
@@ -47,7 +47,7 @@ func register(runner models.Runner) error {
 }
 
 func Start(runner models.Runner) {
-	err := register(runner)
+	err := Register(runner)
 	if err != nil {
 		panic(err)
 	}
