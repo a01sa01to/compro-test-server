@@ -93,11 +93,13 @@ func (runner *CppRunner) Run(params models.RunnerParams) (models.RunnerResult, e
 		}
 	}
 
+	usedTime := runCmd.ProcessState.UserTime() + runCmd.ProcessState.SystemTime()
+
 	return models.RunnerResult{
 		RunResponse: models.RunResponse{
 			Status:   common.RunResultSuccess,
 			ExitCode: exitCode,
-			Time:     int(runCmd.ProcessState.UserTime().Microseconds() / 1000),
+			Time:     float64(usedTime) / float64(time.Millisecond),
 			Memory:   0, // Memory measurement is not implemented
 			Stdout:   stdout.String(),
 			Stderr:   stderr.String(),

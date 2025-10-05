@@ -2,7 +2,6 @@ package runners
 
 import (
 	"fmt"
-	"log"
 	"time"
 )
 
@@ -25,8 +24,6 @@ func (st *ServerTiming) Start(name string) {
 		panic("server timing entry already exists: " + name)
 	}
 
-	log.Printf("ServerTiming Start: %s", name)
-
 	entry := serverTimingEntry{
 		Name:      name,
 		StartTime: time.Now(),
@@ -37,9 +34,7 @@ func (st *ServerTiming) Start(name string) {
 
 func (st *ServerTiming) End(name string) {
 	if entry, ok := st.list[name]; ok && !entry.Finished {
-		log.Printf("ServerTiming End: %s", name)
-
-		entry.Dur = time.Since(entry.StartTime).Milliseconds()
+		entry.Dur = time.Since(entry.StartTime).Nanoseconds()
 		entry.Finished = true
 		st.list[name] = entry
 	} else {
@@ -50,11 +45,9 @@ func (st *ServerTiming) End(name string) {
 func (st *ServerTiming) String() string {
 	result := ""
 	for _, entry := range st.list {
-		log.Printf("ServerTiming Entry: %+v", entry)
 		if entry.Finished {
-			result += fmt.Sprintf("%s;dur=%d,", entry.Name, entry.Dur)
+			result += fmt.Sprintf("%s;dur=%d.%d,", entry.Name, entry.Dur/int64(time.Millisecond), entry.Dur%int64(time.Millisecond))
 		}
 	}
-	log.Println(result)
 	return result[:len(result)-1]
 }
