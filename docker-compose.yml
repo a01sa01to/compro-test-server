@@ -1,4 +1,4 @@
-name: Compro Test Server
+name: compro-test-server
 
 services:
   server:
