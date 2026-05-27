@@ -18,7 +18,7 @@ RUN chmod +x rust_runner
 
 FROM ubuntu:24.04 AS runner
 
-ARG RUST_VERSION="1.70.0"
+ARG RUST_VERSION="1.89.0"
 
 RUN apt-get update
 RUN apt-get install -y curl build-essential

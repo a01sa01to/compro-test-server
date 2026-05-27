@@ -17,7 +17,7 @@ import (
 type RustRunner struct{}
 
 func (runner *RustRunner) Language() string {
-	return "Rust (rustc 1.70.0)"
+	return "Rust (rustc 1.89.0)"
 }
 
 func (runner *RustRunner) CompilerName() string {
@@ -25,7 +25,7 @@ func (runner *RustRunner) CompilerName() string {
 }
 
 func (runner *RustRunner) Label() string {
-	return "Rust"
+	return "Rust (rustc 1.89.0)"
 }
 
 func (runner *RustRunner) Entrypoint() string {
@@ -82,7 +82,7 @@ func (runner *RustRunner) Run(params models.RunnerParams) (models.RunnerResult, 
 
 	// Compile
 	serverTiming.Start("compile")
-	compileCmd := exec.Command("cargo", "build", "--release" /*, "--quiet"*/, "--offline")
+	compileCmd := exec.Command("cargo", "build", "--release", "--quiet", "--offline")
 	compileCmd.Dir = dir
 	output, err := compileCmd.CombinedOutput()
 	serverTiming.End("compile")

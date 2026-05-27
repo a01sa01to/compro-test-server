@@ -19,7 +19,7 @@ RUN chmod +x cpp_runner
 FROM ubuntu:24.04 AS runner
 
 RUN apt-get update
-RUN apt-get install -y curl g++-12 wget zip
+RUN apt-get install -y curl g++-15 wget zip
 
 # ACL
 RUN wget https://github.com/atcoder/ac-library/releases/download/v1.5.1/ac-library.zip

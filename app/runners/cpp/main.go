@@ -17,7 +17,7 @@ import (
 type CppRunner struct{}
 
 func (runner *CppRunner) Language() string {
-	return "C++23 (gcc 12)"
+	return "C++ 23 (gcc 15)"
 }
 
 func (runner *CppRunner) CompilerName() string {
@@ -25,7 +25,7 @@ func (runner *CppRunner) CompilerName() string {
 }
 
 func (runner *CppRunner) Label() string {
-	return "C++23"
+	return "C++23 (gcc 15)"
 }
 
 func (runner *CppRunner) Entrypoint() string {
@@ -58,7 +58,7 @@ func (runner *CppRunner) Run(params models.RunnerParams) (models.RunnerResult, e
 	// Compile
 	serverTiming.Start("compile")
 	execFilePath, _ := filepath.Abs(path.Join(dir, "main"))
-	compileCmd := exec.Command("g++-12", sourceFilePath, "-o", execFilePath, "-O2", "-std=gnu++2b", "-Wall", "-mtune=native", "-march=native", "-fconstexpr-depth=2147483647", "-fconstexpr-loop-limit=2147483647", "-fconstexpr-ops-limit=2147483647")
+	compileCmd := exec.Command("g++-15", sourceFilePath, "-o", execFilePath, "-O2", "-std=gnu++23", "-Wall", "-Wextra", "-march=native", "-fconstexpr-depth=1024", "-fconstexpr-loop-limit=524288", "-fconstexpr-ops-limit=2097152")
 	output, err := compileCmd.CombinedOutput()
 	serverTiming.End("compile")
 
@@ -113,7 +113,7 @@ func (runner *CppRunner) Run(params models.RunnerParams) (models.RunnerResult, e
 type GnuRunner struct{ CppRunner }
 
 func (runner *GnuRunner) Language() string {
-	return "GNU C++23 (gcc 12)"
+	return "GNU C++23 (gcc 15)"
 }
 
 func main() {
