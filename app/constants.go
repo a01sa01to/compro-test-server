@@ -5,10 +5,7 @@ const (
 	ModeRun  = "run"
 
 	// Compiler Names
-	CompilerNameCpp  = "C++23 (gcc 15)"
-	CompilerNameRust = "Rust (rustc 1.89.0)"
-	CompilerNamePy   = "Python3"
-	CompilerNameDc   = "dc"
+	CompilerNameCpp = "C++23 (gcc 15)"
 
 	// Run Result
 	RunResultSuccess       = "success"
@@ -18,7 +15,4 @@ const (
 
 var CompilerNameList = []string{
 	CompilerNameCpp,
-	CompilerNamePy,
-	CompilerNameRust,
-	CompilerNameDc,
 }

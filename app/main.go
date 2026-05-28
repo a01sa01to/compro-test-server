@@ -24,21 +24,6 @@ func listHandler(c echo.Context) error {
 		CompilerName: CompilerNameCpp,
 		Label:        CompilerNameCpp,
 	})
-	res = append(res, ListResponseItem{
-		Language:     "Rust",
-		CompilerName: CompilerNameRust,
-		Label:        CompilerNameRust,
-	})
-	res = append(res, ListResponseItem{
-		Language:     "Python",
-		CompilerName: CompilerNameCpp,
-		Label:        CompilerNameCpp,
-	})
-	res = append(res, ListResponseItem{
-		Language:     "dc",
-		CompilerName: CompilerNameDc,
-		Label:        CompilerNameDc,
-	})
 
 	return c.JSON(http.StatusOK, res)
 }
@@ -57,12 +42,6 @@ func runHandler(c echo.Context, body RunQueryRequest) error {
 
 	if body.CompilerName == CompilerNameCpp {
 		result, err = cppRunner(RunnerParams{
-			SourceCode: body.SourceCode,
-			Stdin:      body.Stdin,
-		})
-	}
-	if body.CompilerName == CompilerNameRust {
-		result, err = rustRunner(RunnerParams{
 			SourceCode: body.SourceCode,
 			Stdin:      body.Stdin,
 		})
